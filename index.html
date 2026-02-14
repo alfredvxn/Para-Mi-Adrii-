@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Mi Niña 💖</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background: radial-gradient(circle at bottom, #0b0f2b, #000);
+    font-family: Arial, sans-serif;
+}
+
+/* Estrellas */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* Frases */
+.falling-text{
+    position:absolute;
+    color:white;
+    background: rgba(255, 105, 180, 0.95);
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:14px;
+    white-space:nowrap;
+    animation: fall linear forwards;
+}
+@keyframes fall{
+    to{ transform: translateY(100vh); }
+}
+
+/* Personajes flotando */
+.character{
+    position:absolute;
+    width:110px;
+    animation: float 3s ease-in-out infinite;
+}
+#kitty{ bottom:20px; left:20px; }
+#snoopy{ bottom:20px; right:20px; }
+
+@keyframes float{
+    0%{ transform: translateY(0px);}
+    50%{ transform: translateY(-15px);}
+    100%{ transform: translateY(0px);}
+}
+
+/* Cupido */
+#cupid{
+    position:absolute;
+    top:20%;
+    left:-150px;
+    width:130px;
+    transition: 2s linear;
+}
+
+/* Flecha */
+#arrow{
+    position:absolute;
+    top:30%;
+    left:25%;
+    width:90px;
+    display:none;
+    transition:1s linear;
+}
+
+/* Corazón */
+#heart{
+    position:absolute;
+    top:35%;
+    left:70%;
+    font-size:80px;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* Botón */
+#surpriseBtn{
+    position:absolute;
+    bottom:60px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:25px;
+    background:hotpink;
+    color:white;
+    cursor:pointer;
+    display:none;
+}
+
+/* Mensaje final animado */
+#finalMessage{
+    position:absolute;
+    top:45%;
+    width:100%;
+    text-align:center;
+    font-size:34px;
+    font-weight:bold;
+    color:#ff66cc;
+    display:none;
+    animation: fadeIn 2s ease forwards, glow 1.5s infinite alternate;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #ff99cc;}
+    to{text-shadow:0 0 30px #ff1493;}
+}
+</style>
+</head>
+<body>
+
+<!-- Música principal -->
+<audio id="song">
+    <source src="cupid.mp3" type="audio/mp3">
+</audio>
+
+<!-- Sonido flecha -->
+<audio id="arrowSound">
+    <source src="arrow.mp3" type="audio/mp3">
+</audio>
+
+<!-- CAMBIA ESTAS IMÁGENES POR LAS TUYAS -->
+<img src="C:/Users/Vicenzo/Downloads/amor-love.gif" class="character" id="amor-love">
+<img src="C:/Users/Vicenzo/Downloads/giving-gift-snoopy.gif" class="character" id="snoopy">
+<img src="cupid.png" id="cupid">
+
+<img src="arrow.png" id="arrow">
+
+<div id="heart">💘</div>
+
+<button id="surpriseBtn">💖 ¿Quieres seguir creando esta historia conmigo?</button>
+
+<div id="finalMessage">
+Gracias por existir en mi vida 💗✨ <br>
+Eres mi niña hermosa, mi persona favorita, mi razón bonita 💞 <br><br>
+💖 Te amo muchísimo Adriii 💖
+</div>
+
+<script>
+
+/* Fondo estrellas */
+for(let i=0;i<140;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    document.body.appendChild(star);
+}
+
+/* Frases */
+const phrases=[
+"Mi niña hermosa 💗",
+"Mi bella favorita ✨",
+"Mi princesa linda 👑",
+"Mi mundo bonito 🌎",
+"Eres mi persona favorita 💖",
+"Contigo todo es más bonito ✨",
+"Mi dulce niña 🍯",
+"Mi razón bonita 🌷"
+];
+
+function createFallingText(){
+    let text=document.createElement("div");
+    text.className="falling-text";
+    text.innerText=phrases[Math.floor(Math.random()*phrases.length)];
+    text.style.left=Math.random()*90+"vw";
+    text.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(text);
+    setTimeout(()=>{ text.remove(); },10000);
+}
+setInterval(createFallingText,900);
+
+/* Animación Cupido */
+window.onload = function(){
+
+    let cupid = document.getElementById("cupid");
+    let arrow = document.getElementById("arrow");
+    let arrowSound = document.getElementById("arrowSound");
+    let song = document.getElementById("song");
+
+    cupid.style.left = "20%";
+
+    setTimeout(()=>{
+        arrow.style.display="block";
+        arrow.style.left="65%";
+        arrowSound.play();
+
+        setTimeout(()=>{
+            document.getElementById("heart").innerHTML="❤️";
+            song.play();
+        },1000);
+
+    },2000);
+
+    setTimeout(()=>{
+        document.getElementById("surpriseBtn").style.display="block";
+    },6000);
+};
+
+document.getElementById("surpriseBtn").onclick=function(){
+    document.getElementById("finalMessage").style.display="block";
+};
+
+</script>
+
+</body>
+</html>
+
